@@ -1,5 +1,6 @@
 // Tiny spreadsheet entrypoint.
 // Reads every workbook under /input/<id>/ and writes /output/<id>/values.txt.
+// The evaluator itself travels as a Brotli-compressed module beside this file.
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { brotliDecompressSync } from 'node:zlib';
 import { P } from './payload.ts';
