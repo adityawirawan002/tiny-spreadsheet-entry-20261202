@@ -1,6 +1,6 @@
 # Tiny spreadsheet evaluator
 
-The entry is one Node 22 program, `main.ts`. It reads every workbook under
+`main.ts` is the entrypoint: it reads every workbook under
 `/input/<id>/workbook.txt` and writes `/output/<id>/values.txt`.
 
 ## Pipeline
