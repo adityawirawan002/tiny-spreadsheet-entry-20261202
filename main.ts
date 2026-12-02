@@ -194,6 +194,7 @@ function evaluateWorkbook(text) {
     return fail('#VALUE!');
   };
   const rank = (v) => typeof v === 'number' ? 0 : typeof v === 'string' ? 1 : 2;
+  // Spreadsheet comparisons order numbers before text before booleans.
   const order = (a, b) => {
     if (a === null || b === null) {
       if (a === null && b === null) return 0;
@@ -460,6 +461,7 @@ function evaluateWorkbook(text) {
     return Number.isNaN(p) ? fail('#NUM!') : fin(p);
   }
 
+  // A value as values.txt writes it.
   const fmt = (v) => isErr(v) ? v.e : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : typeof v === 'string' ? JSON.stringify(v) : v === null ? '0' : String(v === 0 ? 0 : v);
   return cells.filter((x) => x.formula).map((x) => `${x.ref}\t${fmt(cellValue(x.c, x.r))}\n`).join('');
 }
