@@ -462,6 +462,7 @@ function evaluateWorkbook(text) {
   }
 
   // A value as values.txt writes it.
+  // A value as values.txt writes it: a number in JavaScript's shortest form.
   const fmt = (v) => isErr(v) ? v.e : typeof v === 'boolean' ? (v ? 'TRUE' : 'FALSE') : typeof v === 'string' ? JSON.stringify(v) : v === null ? '0' : String(v === 0 ? 0 : v);
   return cells.filter((x) => x.formula).map((x) => `${x.ref}\t${fmt(cellValue(x.c, x.r))}\n`).join('');
 }
